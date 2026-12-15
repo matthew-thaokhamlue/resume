@@ -35,10 +35,10 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-// Not content pages: a redirect stub, a generated export, and the three retired case pages, now redirect stubs.
+// Not content pages: a redirect stub, a generated export, and the retired case pages, now redirect stubs.
 const NON_CONTENT = new Set([
   'about.html', 'cv.html',
-  'portfolio/mcp-server.html', 'portfolio/automation-tools.html', 'portfolio/interview-prep.html',
+  'portfolio/mcp-server.html', 'portfolio/automation-tools.html', 'portfolio/interview-prep.html', 'portfolio/remarcable-living.html',
 ]);
 const TEXT_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap';
 const ICONS_HREF = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,close,dark_mode,light_mode,menu,school&display=block';
@@ -299,8 +299,8 @@ test('no inline style block overrides the no-script reveal fallback', () => {
 
 test('tiles and panels take their names from the visible text (WCAG 2.5.3)', () => {
   for (const name of ['portfolio.html', 'certificates.html']) {
-    const tiles = [...readText(name).matchAll(/<button class="ed-tile[^"]*"[^>]*>/g)].map((m) => m[0]);
-    assert.ok(tiles.length >= 8, `${name} has its tiles`);
+    const tiles = [...readText(name).matchAll(/<button [^>]*data-action="open-reveal"[^>]*>/g)].map((m) => m[0]);
+    assert.equal(tiles.length, name === 'portfolio.html' ? 7 : 14, `${name} has its tiles`);
     for (const tag of tiles) assert.doesNotMatch(tag, /aria-label=/, `${name}: a tile label hides the visible caption`);
   }
   const certs = readText('certificates.html');
@@ -313,7 +313,6 @@ test('tiles and panels take their names from the visible text (WCAG 2.5.3)', () 
   assert.match(css, /\.ed-tile:focus-visible \{ outline: 2px solid var\(--ed-accent\); outline-offset: -4px; \}/, 'the focus ring sits inside the tile');
   assert.match(css, /\.ed-chip \{[^}]*box-shadow: 0 0 0 1px var\(--ed-bg\);/, 'the chip ring keeps the chip visible on a tile of its own colour');
   assert.match(css, /:root\[data-theme="dark"\] \.ed-ct--ink \{ box-shadow: inset 0 0 0 1px var\(--ed-hairline-strong\); \}/, 'dark ink tiles keep an edge');
-  assert.doesNotMatch(readText('portfolio.html'), /<img [^>]*loading="lazy"[^>]*><span class="ed-tile__logo">/, 'every tile starts in the first viewport at 1440 x 900');
 });
 
 test('the redesigned pages wrap content in .ed-shell, the top bar width', () => {
@@ -552,8 +551,8 @@ test('experience.html keeps the AI Match hooks inside the role reveals', () => {
   assert.match(aiMatch, /#role-education \.ed-stage/, 'ai-match.js reads the Education rows');
 });
 
-test('the tile pages fit the window: one fit condition, and a failed fit scrolls', () => {
-  for (const name of ['experience.html', 'portfolio.html', 'certificates.html']) {
+test('Experience and Certifications fit the window and scroll when necessary', () => {
+  for (const name of ['experience.html', 'certificates.html']) {
     assert.match(readText(name), /<body class="ed-page ed-fit">/, `${name} opts into fit mode`);
   }
   const css = readText('assets/css/editorial.css');
@@ -565,13 +564,10 @@ test('the tile pages fit the window: one fit condition, and a failed fit scrolls
   assert.match(fit[1], /\.ed-fit:has\(> \.cookie-consent\) \{ padding-bottom: var\(--ed-consent-h, 0px\); \}/, 'the cookie banner never covers the footer');
   assert.match(readText('assets/js/site.js'), /new ResizeObserver\([\s\S]{0,160}--ed-consent-h/, 'site.js publishes the banner height');
 
-  // --rows on each mosaic matches its tile placements, or an extra row would make the page scroll again.
-  for (const name of ['portfolio.html', 'certificates.html']) {
-    const html = readText(name);
-    const rows = Number(html.match(/<div class="ed-mosaic ed-mosaic--[a-z]+" style="--rows:(\d+)">/)[1]);
-    const ends = [...html.matchAll(/grid-row:(\d+) \/ span (\d+)/g)].map((m) => Number(m[1]) + Number(m[2]) - 1);
-    assert.equal(rows, Math.max(...ends), `${name}: --rows must equal the last row the tiles use`);
-  }
+  const certs = readText('certificates.html');
+  const rows = Number(certs.match(/<div class="ed-mosaic ed-mosaic--certs" style="--rows:(\d+)">/)[1]);
+  const ends = [...certs.matchAll(/grid-row:(\d+) \/ span (\d+)/g)].map((m) => Number(m[1]) + Number(m[2]) - 1);
+  assert.equal(rows, Math.max(...ends), 'the credential mosaic ends on its last occupied row');
   // each credential code carries its designed size and its length, which caps the size to the tile width
   for (const m of readText('certificates.html').matchAll(/<span class="ed-ct__big" style="--big:[0-9.]+rem;--chars:(\d+)">([^<]+)<\/span>/g)) {
     assert.equal(Number(m[1]), m[2].length, `--chars of ${m[2]}`);
@@ -623,23 +619,39 @@ test('every logo mask the markup references exists, in both the prefixed and the
   assert.deepEqual(missing, []);
 });
 
-test('portfolio.html is a mosaic of eleven tiles over eight project reveals', () => {
+test('Portfolio leads with the latest project and two results, with one entry per case study', () => {
   const html = readText('portfolio.html');
-  assert.equal((html.match(/<button class="ed-tile[ "]/g) || []).length, 11, 'expected eleven tiles');
+  assert.doesNotMatch(html, /\bed-fit\b|grid-row:|grid-column:/, 'the list scrolls and flows without fixed tile positions');
+  const [featured, more] = html.split('<h2 id="more-title">More projects</h2>');
+  const projects = (section) => [...section.matchAll(/data-action="open-reveal" data-reveal="(project-[a-z]+)" aria-haspopup="dialog"/g)].map((m) => m[1]);
+  assert.deepEqual(projects(featured), ['project-mrc', 'project-labforward', 'project-thryve']);
+  assert.doesNotMatch(featured, /loading="lazy"/, 'the featured images load immediately');
+  assert.deepEqual(projects(more), ['project-training', 'project-dataverse', 'project-opppaths', 'project-labtwin']);
   const reveals = [...html.matchAll(/<dialog class="ed-reveal" id="(project-[a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(reveals, ['project-labforward', 'project-labtwin', 'project-thryve', 'project-opppaths', 'project-remarcable', 'project-dataverse', 'project-training', 'project-mrc']);
-  assert.doesNotMatch(html, /mcp-server|automation-tools|interview-prep/, 'retired projects stay off the portfolio');
+  assert.deepEqual(projects(html).sort(), reveals.sort(), 'each dialog has exactly one project button');
+  assert.doesNotMatch(html, /mcp-server|automation-tools|interview-prep|remarcable|student housing/i, 'retired projects stay off the portfolio');
   const caseLinks = [...html.matchAll(/<a class="ed-reveal__link" href="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(caseLinks.length, 8, 'each project reveal links its case page');
+  assert.equal(caseLinks.length, 7, 'each project reveal links its case page');
   for (const link of caseLinks) {
     assert.match(link, /^portfolio\/[a-z-]+\.html$/, `case-study link should be relative: ${link}`);
     assert.ok(fs.existsSync(path.join(repoRoot, link)), `the case page ${link} exists`);
   }
 });
 
-test('the three retired case pages redirect to the portfolio and stay out of the sitemap', () => {
+test('each portfolio project has its own standalone vector illustration', () => {
+  const html = readText('portfolio.html');
+  const illustrations = [...html.matchAll(/<img src="(images\/portfolio\/[^"]+\.svg)" alt=""/g)].map((m) => m[1]);
+  assert.equal(new Set(illustrations).size, 7);
+  for (const file of illustrations) {
+    const svg = readText(file);
+    assert.match(svg, /<svg [^>]*viewBox="/, file);
+    assert.doesNotMatch(svg, /<(image|script|foreignObject)\b|href=|url\((?!#)/i, file);
+  }
+});
+
+test('the retired case pages redirect to the portfolio and stay out of the sitemap', () => {
   const sitemap = readText('sitemap.xml');
-  const retired = ['mcp-server', 'automation-tools', 'interview-prep'];
+  const retired = ['mcp-server', 'automation-tools', 'interview-prep', 'remarcable-living'];
   for (const name of retired) {
     const html = readText(`portfolio/${name}.html`);
     assert.match(html, /<meta http-equiv="refresh" content="0; url=\.\.\/portfolio\.html" \/>/, `${name} must redirect`);
