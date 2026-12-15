@@ -34,13 +34,13 @@ const MEDALS = [
   { color: '#cf7f26', ids: ['credential-11', 'credential-12'] },                                   // AWS
 ];
 // The posters on the left wall, by their reveal ids in portfolio.html (project-<id>), in reading order as seen from
-// the room. A shot is a screenshot that the room sets on a sunset poster.
+// the room. A landscape image marked shot is framed on a sunset poster.
 const POSTERS = [
+  { id: 'mrc', image: 'poster-mrc.webp', shot: true },
   { id: 'labforward', image: 'poster-labforward.webp' },
   { id: 'labtwin', image: 'poster-labtwin.webp' },
   { id: 'thryve', image: 'poster-thryve.webp' },
   { id: 'opppaths', image: 'shot-opppaths.webp', shot: true },
-  { id: 'remarcable', image: 'shot-remarcable.webp', shot: true },
   { id: 'dataverse', image: 'poster-dataverse.webp' },
   { id: 'training', image: 'poster-training.webp' },
 ];

@@ -43,10 +43,10 @@ plants, the tall plant with its broad leaves, the skirting boards and the wall c
 mahogany and leather, the rug, the basket weave, the leaves, the clock face and the coffee are drawn in room.js on
 canvases.
 
-Posters (posters/): poster-labforward.webp, poster-labtwin.webp, poster-thryve.webp, poster-dataverse.webp and
-poster-training.webp were generated for this site with Codex image generation. shot-opppaths.webp and
-shot-remarcable.webp are screenshots of Matthew's own sites, Opportunity Paths and Remarcable Living; room.js
-sets each on a poster.
+Posters (posters/): poster-mrc.webp, poster-labforward.webp, poster-labtwin.webp, poster-thryve.webp,
+poster-dataverse.webp and poster-training.webp were generated for this site with Codex image generation.
+The collection also includes screenshots of Matthew's own sites. The room displays shot-opppaths.webp
+on the Opportunity Paths poster.
 
 Window views (views/): the twelve day and night city views were generated for this site with Codex image
 generation. Each night view is an edit of its day view.

@@ -840,27 +840,16 @@
   .ed-how ol { margin: 0 0 10px; padding-left: 1.3em; }
   @media (max-width: 760px) { .ed-how__cols { grid-template-columns: 1fr; } }
 
-/* ── editorial-mosaic (Portfolio, Certifications) ── */
+/* ── editorial-mosaic (Certifications, testimonials) ── */
   .ed-mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(72px, 7.4vw, 104px); background: var(--ed-field); margin-bottom: clamp(3rem, 8vw, 6rem); }
   .ed-tile { position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; cursor: pointer; background: var(--ed-bg); color: var(--ed-ink); font: inherit; text-align: left; }
-  .ed-mosaic--portfolio > .ed-tile::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--ed-ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); pointer-events: none; z-index: 3; }
   .ed-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .ed-tile:hover img { transform: scale(1.03); }
-  .ed-tile__cap { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 5px; padding: 10px 14px; font-family: var(--ed-mono); font-size: 0.72rem; line-height: 1.3; letter-spacing: 0.04em; color: #ffffff; background: rgba(0, 0, 0, 0.85); }
-  .ed-tile__cap b { font-family: var(--ed-body); font-size: clamp(0.85rem, 1.3vw, 1.2rem); font-weight: 600; line-height: 1.2; letter-spacing: 0; }
-  .ed-tile__logo { position: absolute; left: 16px; top: 16px; color: #ffffff; }
   .ed-tile .ed-chip { right: 12px; bottom: 36px; }
   .ed-tile:focus-visible { outline: 2px solid var(--ed-accent); outline-offset: -4px; }   /* inside the tile, so a neighbour cannot cover it */
-  .ed-tile--light .ed-tile__logo { color: #111111; }
-  .ed-tile--light .ed-tile__cap { color: #111111; background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.92)); }
-  .ed-tile--contain { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; padding-top: 12px; background: #ffffff; }
-  .ed-tile--contain img { position: static; grid-row: 2; width: 84%; height: 100%; min-height: 0; justify-self: center; object-fit: contain; }
-  .ed-tile--contain .ed-tile__logo { position: static; grid-row: 1; margin-inline: 14px; }
-  .ed-tile--contain .ed-tile__cap { position: static; grid-row: 3; background: #ffffff; }
   @media (prefers-reduced-motion: reduce) { .ed-tile img { transition: none; } }
   @media (max-width: 760px) {
     .ed-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; }
-    .ed-mosaic--portfolio { grid-auto-rows: 220px; }
     .ed-mosaic > * { grid-column: auto !important; grid-row: auto !important; }
     .no-star .ed-mosaic .ed-chip { display: none; }
   }
@@ -1080,7 +1069,7 @@
   .ed-result .ed-chip { position: static; justify-self: start; margin-top: 8px; }
   @media (max-width: 760px) { .ed-results { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ed-result:nth-child(3) { padding-left: 0; border-left: 0; } }
 
-/* ── editorial-fit (Experience, Portfolio, Certifications) ── */
+/* ── editorial-fit (Experience, Certifications) ── */
   /* With scripts on and a window of at least 761 x 500 px, these pages fit the window: the top bar,
      the page head, the tiles and the footer, with no scrolling. The tiles take the height that is
      left, and their text scales with each tile. A phone, a short window or no scripts keeps the
@@ -1098,12 +1087,9 @@
     .ed-fit .ed-foot__inner > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
     .ed-fit .ed-foot p { margin: 0 !important; }   /* the brand line carries an inline top margin */
 
-    /* Portfolio and Certifications: the rows share the height; --rows on each mosaic matches its placements (tested). */
+    /* Certifications: --rows matches the last row of credentials. */
     .ed-fit .ed-mosaic { flex: 1 1 auto; min-height: 0; margin-bottom: clamp(8px, 2vh, 20px); grid-template-rows: repeat(var(--rows, 7), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
     .ed-fit .ed-tile { container-type: size; }
-    .ed-fit .ed-tile__logo { left: clamp(8px, 6cqmin, 16px); top: clamp(8px, 6cqmin, 16px); }
-    .ed-fit .ed-tile__logo .ed-mark { height: min(var(--h, 34px), 26cqmin); }
-    .ed-fit .ed-tile__cap { padding: clamp(5px, 4cqmin, 10px) clamp(8px, 5cqmin, 14px); font-size: clamp(9px, 3.8cqi, 0.72rem); }
     .ed-fit .ed-ct { padding: 10px 14px; }   /* container units measure the content box, so a short tile keeps a short padding */
     .ed-fit .ed-ct__big { font-size: min(var(--big, 3rem), 100cqi / (0.62 * var(--chars, 4)), 52cqh); }
     .ed-fit .ed-ct__issuer { font-size: clamp(8px, min(4.4cqi, 8cqh), 0.72rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -44,6 +44,7 @@
     rel="stylesheet" />
   <!-- Editorial design layer -->
   <link rel="stylesheet" href="assets/css/editorial.css?v=20260930-sfx" />
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=20261216-paint" />
 
   <style>
     .material-symbols-outlined {
@@ -59,7 +60,7 @@
 <script src="assets/js/theme.js?v=20260615"></script>
 </head>
 
-<body class="ed-page ed-fit">
+<body class="ed-page ed-portfolio">
   <!-- Top bar -->
   <header class="ed-topbar">
     <div class="ed-topbar__inner">
@@ -100,55 +101,63 @@
   </div>
 
   <main>
-    <!-- ────────────────  PAGE HEAD AND TILES  ──────────────── -->
     <div class="ed-shell">
-<section class="ed-page-head" id="top" aria-labelledby="page-title"><h1 id="page-title">Portfolio</h1><p>Career case studies and independent products.</p></section>
-<div class="ed-mosaic ed-mosaic--portfolio" style="--rows:8">
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-labforward" aria-haspopup="dialog" style="grid-column:1 / span 5;grid-row:1 / span 3">
-  <img src="images/mosaic/labforward-workspace.jpg" alt="" decoding="async"><span class="ed-tile__logo"><span class="ed-mark" style="-webkit-mask-image:url('images/logos/labforward.png');mask-image:url('images/logos/labforward.png');--ratio:1.562;--h:58px"></span></span>
-  <span class="ed-tile__cap"><b>Helped renew a $500K contract</b><span>Labforward · 2024–2025</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-mrc" aria-haspopup="dialog" style="grid-column:6 / span 2;grid-row:1 / span 2">
-  <img src="images/covers/cover-mrc.svg" alt="" decoding="async">
-  <span class="ed-tile__cap"><b>One MRC, live in 11 days</b><span>Mekong River Commission · 2026</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-labtwin" aria-haspopup="dialog" style="grid-column:8 / span 3;grid-row:1 / span 2">
-  <img src="images/mosaic/labtwin-voice.jpg" alt="" decoding="async"><span class="ed-tile__logo"><span class="ed-mark" style="-webkit-mask-image:url('images/logos/labtwin.png');mask-image:url('images/logos/labtwin.png');--ratio:4.161;--h:24px"></span></span>
-  <span class="ed-tile__cap"><b>Voice AI in working labs</b><span>LabTwin · 2023–2024</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-opppaths" aria-haspopup="dialog" style="grid-column:11 / span 2;grid-row:1 / span 4">
-  <img src="images/covers/cover-opppaths.jpg" alt="" decoding="async"><span class="ed-tile__logo"><span class="ed-mark" style="-webkit-mask-image:url('images/logos/opppaths.png');mask-image:url('images/logos/opppaths.png');--ratio:0.799;--h:34px"></span></span>
-  <span class="ed-tile__cap"><b>AI for scholarship applications</b><span>Opportunity Paths · 2026</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-remarcable" aria-haspopup="dialog" style="grid-column:6 / span 2;grid-row:3 / span 3">
-  <img src="images/covers/cover-remarcable.jpg" style="object-position:70% 40%" alt="" decoding="async"><span class="ed-tile__logo"><span class="ed-mark" style="-webkit-mask-image:url('images/logos/remarcable.png');mask-image:url('images/logos/remarcable.png');--ratio:0.848;--h:34px"></span></span>
-  <span class="ed-tile__cap"><b>Student housing in Bangkok</b><span>Remarcable Living · 2026</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-thryve" aria-haspopup="dialog" style="grid-column:8 / span 3;grid-row:3 / span 3">
-  <img src="images/mosaic/thryve-api.jpg" alt="" decoding="async"><span class="ed-tile__logo"><span class="ed-mark" style="-webkit-mask-image:url('images/logos/thryve.png');mask-image:url('images/logos/thryve.png');--ratio:2.942;--h:26px"></span></span>
-  <span class="ed-tile__cap"><b>Health APIs for 1M+ users</b><span>Thryve · 2019–2022</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile ed-tile--light ed-tile--contain" type="button" data-action="open-reveal" data-reveal="project-thryve" aria-haspopup="dialog" style="grid-column:1 / span 3;grid-row:5 / span 2">
-  <img src="images/mosaic/thryve-corona.jpg" alt="" decoding="async"><span class="ed-tile__logo"><span class="ed-mark" style="-webkit-mask-image:url('images/logos/thryve.png');mask-image:url('images/logos/thryve.png');--ratio:2.942;--h:26px"></span></span>
-  <span class="ed-tile__cap"><b>Wearable data for COVID-19 research</b><span>Thryve · Corona-Datenspende</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-labforward" aria-haspopup="dialog" style="grid-column:4 / span 2;grid-row:6 / span 2">
-  <img src="images/mosaic/labforward-loop.jpg" style="height:64%;object-position:30% 75%" alt="" decoding="async"><span class="ed-tile__logo"><span class="ed-mark" style="-webkit-mask-image:url('images/logos/labforward.png');mask-image:url('images/logos/labforward.png');--ratio:1.562;--h:58px"></span></span>
-  <span class="ed-tile__cap"><b>Validation: days → hours</b><span>Labforward · Validation loop</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-labtwin" aria-haspopup="dialog" style="grid-column:11 / span 2;grid-row:6 / span 2">
-  <img src="images/mosaic/labtwin-language.jpg" style="height:64%;object-position:28% 50%" alt="" decoding="async"><span class="ed-tile__logo"><span class="ed-mark" style="-webkit-mask-image:url('images/logos/labtwin.png');mask-image:url('images/logos/labtwin.png');--ratio:4.161;--h:24px"></span></span>
-  <span class="ed-tile__cap"><b>GPT-3.5 for lab voice commands</b><span>LabTwin · Natural language</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-dataverse" aria-haspopup="dialog" style="grid-column:6 / span 5;grid-row:6 / span 2">
-  <img src="images/covers/cover-dataverse.jpg" style="object-position:50% 40%" alt="" decoding="async">
-  <span class="ed-tile__cap"><b>AI-assisted work for a 40-person consultancy</b><span>DataVerse Consulting · Vientiane</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-<button class="ed-tile" type="button" data-action="open-reveal" data-reveal="project-training" aria-haspopup="dialog" style="grid-column:1 / span 3;grid-row:7 / span 2">
-  <img src="images/covers/cover-training.jpg" style="height:72%;object-position:72% 60%" alt="" decoding="async">
-  <span class="ed-tile__cap"><b>Executive AI training</b><span>Forestry non-profit · Laos · 2026</span></span><span class="ed-chip" aria-hidden="true">Info</span>
-</button>
-</div>
+      <header class="ed-page-head" id="top">
+        <h1 id="page-title">Portfolio</h1>
+      </header>
+
+      <section class="ed-featured" aria-label="Featured projects">
+        <button class="ed-project ed-project--lead" type="button" data-action="open-reveal" data-reveal="project-mrc" aria-haspopup="dialog">
+          <img src="images/portfolio/one-mrc.svg" alt="" fetchpriority="high">
+          <span class="ed-project__kicker">Latest project</span>
+          <b>One MRC,<br> live in 11 days</b>
+          <span class="ed-project__meta">Mekong River Commission · 2026</span>
+          <span class="ed-project__cta">View case study <span aria-hidden="true">↗</span></span>
+        </button>
+        <div class="ed-highlights">
+          <button class="ed-project ed-project--result" type="button" data-action="open-reveal" data-reveal="project-labforward" aria-haspopup="dialog">
+            <span>
+              <span class="ed-project__meta">Labforward · 2024–2025</span>
+              <b>Helped renew a <strong>$500K</strong> contract</b>
+            </span>
+            <img src="images/portfolio/labforward.svg" alt="">
+          </button>
+          <button class="ed-project ed-project--result" type="button" data-action="open-reveal" data-reveal="project-thryve" aria-haspopup="dialog">
+            <span>
+              <span class="ed-project__meta">Thryve · 2019–2022</span>
+              <b>Health APIs for <strong>1M+</strong> users</b>
+            </span>
+            <img src="images/portfolio/thryve.svg" alt="">
+          </button>
+        </div>
+      </section>
+
+      <section class="ed-more" aria-labelledby="more-title">
+        <h2 id="more-title">More projects</h2>
+        <div class="ed-projects">
+          <button class="ed-project" type="button" data-action="open-reveal" data-reveal="project-training" aria-haspopup="dialog">
+            <img src="images/portfolio/training.svg" alt="">
+            <b>Executive AI training</b>
+            <span class="ed-project__meta">Forestry non-profit · Laos · 2026</span>
+          </button>
+          <button class="ed-project" type="button" data-action="open-reveal" data-reveal="project-dataverse" aria-haspopup="dialog">
+            <img src="images/portfolio/dataverse.svg" alt="">
+            <b>AI for a 40‑person firm</b>
+            <span class="ed-project__meta">DataVerse Consulting · 2026</span>
+          </button>
+          <button class="ed-project" type="button" data-action="open-reveal" data-reveal="project-opppaths" aria-haspopup="dialog">
+            <img src="images/portfolio/opportunity-paths.svg" alt="">
+            <b>AI for scholarship seekers</b>
+            <span class="ed-project__meta">Opportunity Paths · 2026</span>
+          </button>
+          <button class="ed-project" type="button" data-action="open-reveal" data-reveal="project-labtwin" aria-haspopup="dialog">
+            <img src="images/portfolio/labtwin.svg" alt="">
+            <b>Voice AI in working labs</b>
+            <span class="ed-project__meta">LabTwin · 2023–2024</span>
+          </button>
+        </div>
+      </section>
+
 <div class="ed-reveals">
 <dialog class="ed-reveal" id="project-labforward" aria-labelledby="project-labforward-title">
   <button class="ed-reveal__close" type="button">Close <span aria-hidden="true">×</span></button>
@@ -180,14 +189,6 @@
     <header class="ed-reveal__head"><p class="ed-reveal__kicker">Opportunity Paths · Founder &amp; Builder</p><h2 class="ed-reveal__title" id="project-opppaths-title">Scholarship applications, with AI</h2><p class="ed-reveal__meta">Independent product · Jan 2026 – Present</p></header>
     <div class="ed-reveal__body"><p>An AI platform that helps students find scholarships and write their applications, in English and Thai.</p><ul class="ed-reveal__list"><li>Live early access: <b>50+ applications</b>, and <b>10 students reached interview rounds</b>.</li><li>Built the test that decides which AI model runs in production. It moved OppPaths to a model <b>11.3× cheaper and ~8× faster</b> that passed all 23 AI jobs.</li><li>Added a second AI layer that checks the first. It found <b>54 weak apply links in 137 scholarships</b>, against 36 found by string matching.</li><li>Keeps AI cost to a fraction of a cent per generated document (median <b>~$0.0023</b>, Aug 2026).</li></ul><a class="ed-reveal__link" href="portfolio/opppaths.html">Read the case study →</a></div>
     <aside class="ed-reveal__side" aria-label="Stack and scope"><h3>Stack and scope</h3><ul><li>Next.js, TypeScript</li><li>Supabase</li><li>Vercel AI SDK</li><li>PostHog</li><li>Stripe</li></ul></aside>
-  </div>
-</dialog>
-<dialog class="ed-reveal" id="project-remarcable" aria-labelledby="project-remarcable-title">
-  <button class="ed-reveal__close" type="button">Close <span aria-hidden="true">×</span></button>
-  <div class="ed-reveal__inner">
-    <header class="ed-reveal__head"><p class="ed-reveal__kicker">Remarcable Living · Partner</p><h2 class="ed-reveal__title" id="project-remarcable-title">Student housing platform</h2><p class="ed-reveal__meta">Independent product · Sep 2026 – Present</p></header>
-    <div class="ed-reveal__body"><p>A student housing platform in Bangkok for university study-abroad offices and students moving to Bangkok.</p><ul class="ed-reveal__list"><li>Rebuilt the design system and the main public pages of the live site: home, residences, neighbourhoods, About us and contact.</li><li>Added agent bulk listing imports with admin review, MCP and OAuth (Sep 2026).</li></ul><a class="ed-reveal__link" href="portfolio/remarcable-living.html">Read the case study →</a></div>
-    <aside class="ed-reveal__side" aria-label="Stack and scope"><h3>Stack and scope</h3><ul><li>Design system</li><li>Front end</li><li>Listing imports</li><li>MCP and OAuth</li></ul></aside>
   </div>
 </dialog>
 <dialog class="ed-reveal" id="project-dataverse" aria-labelledby="project-dataverse-title">
