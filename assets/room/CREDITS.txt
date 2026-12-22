@@ -44,7 +44,8 @@ mahogany and leather, the rug, the basket weave, the leaves, the clock face and 
 canvases.
 
 Posters (posters/): poster-mrc.webp, poster-labforward.webp, poster-labtwin.webp, poster-thryve.webp,
-poster-dataverse.webp and poster-training.webp were generated for this site with Codex image generation.
+poster-dataverse.webp, poster-training.webp and poster-mi.webp
+were generated for this site with Codex image generation.
 The collection also includes screenshots of Matthew's own sites. The room displays shot-opppaths.webp
 on the Opportunity Paths poster.
 
