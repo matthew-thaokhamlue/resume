@@ -30,7 +30,7 @@ CONTENT_PAGES=(
   portfolio/labforward.html portfolio/labtwin.html portfolio/thryve.html
   portfolio/opppaths.html
   portfolio/dataverse.html portfolio/ai-training.html
-  portfolio/mrc-ai-training.html
+  portfolio/mrc-ai-training.html portfolio/mi-ai-workshop.html
 )
 
 # GA is GDPR opt-in: no page may load gtag.js statically, and every page must

@@ -43,6 +43,7 @@ const POSTERS = [
   { id: 'opppaths', image: 'shot-opppaths.webp', shot: true },
   { id: 'dataverse', image: 'poster-dataverse.webp' },
   { id: 'training', image: 'poster-training.webp' },
+  { id: 'mi', image: 'poster-mi.webp' },
 ];
 // Each window view with its landmark as fractions of the image: u from the left, v from the top (top to base).
 // A bridge spans its two towers in u. The night image is an edit of the day image with the same composition.
@@ -1840,7 +1841,7 @@ export async function start(section) {
       });
     });
 
-    // ── The poster wall on the left wall: seven framed posters in two rows, each with a printed label. Everything
+    // ── The poster wall on the left wall: eight framed posters in two rows, each with a printed label. Everything
     // faces the room (+x), and the rows read from the room's front towards the window. ──
     const posterItems = POSTERS.map((spec, i) => {
       const dialog = portfolioPage.getElementById(`project-${spec.id}`);
@@ -1856,7 +1857,7 @@ export async function start(section) {
       const label = faceMesh(labelFace(r.title));
       label.position.set(0, -POSTER.h / 2 - POSTER.frame - 0.052, -0.0215);
       p.add(label);
-      const top = i < 4, col = top ? i : i - 4, count = top ? 4 : 3;
+      const top = i < 4, col = i % 4, count = 4;
       p.position.set(ROOM.x0 + 0.022, POSTER.rows[top ? 0 : 1], POSTER.z - (col - (count - 1) / 2) * POSTER.step);
       p.rotation.y = Math.PI / 2;   // local +z turns to +x
       scene.add(p);

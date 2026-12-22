@@ -300,7 +300,7 @@ test('no inline style block overrides the no-script reveal fallback', () => {
 test('tiles and panels take their names from the visible text (WCAG 2.5.3)', () => {
   for (const name of ['portfolio.html', 'certificates.html']) {
     const tiles = [...readText(name).matchAll(/<button [^>]*data-action="open-reveal"[^>]*>/g)].map((m) => m[0]);
-    assert.equal(tiles.length, name === 'portfolio.html' ? 7 : 14, `${name} has its tiles`);
+    assert.equal(tiles.length, name === 'portfolio.html' ? 8 : 14, `${name} has its tiles`);
     for (const tag of tiles) assert.doesNotMatch(tag, /aria-label=/, `${name}: a tile label hides the visible caption`);
   }
   const certs = readText('certificates.html');
@@ -626,12 +626,12 @@ test('Portfolio leads with the latest project and two results, with one entry pe
   const projects = (section) => [...section.matchAll(/data-action="open-reveal" data-reveal="(project-[a-z]+)" aria-haspopup="dialog"/g)].map((m) => m[1]);
   assert.deepEqual(projects(featured), ['project-mrc', 'project-labforward', 'project-thryve']);
   assert.doesNotMatch(featured, /loading="lazy"/, 'the featured images load immediately');
-  assert.deepEqual(projects(more), ['project-training', 'project-dataverse', 'project-opppaths', 'project-labtwin']);
+  assert.deepEqual(projects(more), ['project-mi', 'project-training', 'project-dataverse', 'project-opppaths', 'project-labtwin']);
   const reveals = [...html.matchAll(/<dialog class="ed-reveal" id="(project-[a-z]+)"/g)].map((m) => m[1]);
   assert.deepEqual(projects(html).sort(), reveals.sort(), 'each dialog has exactly one project button');
   assert.doesNotMatch(html, /mcp-server|automation-tools|interview-prep|remarcable|student housing/i, 'retired projects stay off the portfolio');
   const caseLinks = [...html.matchAll(/<a class="ed-reveal__link" href="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(caseLinks.length, 7, 'each project reveal links its case page');
+  assert.equal(caseLinks.length, 8, 'each project reveal links its case page');
   for (const link of caseLinks) {
     assert.match(link, /^portfolio\/[a-z-]+\.html$/, `case-study link should be relative: ${link}`);
     assert.ok(fs.existsSync(path.join(repoRoot, link)), `the case page ${link} exists`);
@@ -641,11 +641,37 @@ test('Portfolio leads with the latest project and two results, with one entry pe
 test('each portfolio project has its own standalone vector illustration', () => {
   const html = readText('portfolio.html');
   const illustrations = [...html.matchAll(/<img src="(images\/portfolio\/[^"]+\.svg)" alt=""/g)].map((m) => m[1]);
-  assert.equal(new Set(illustrations).size, 7);
+  assert.equal(new Set(illustrations).size, 8);
   for (const file of illustrations) {
     const svg = readText(file);
     assert.match(svg, /<svg [^>]*viewBox="/, file);
     assert.doesNotMatch(svg, /<(image|script|foreignObject)\b|href=|url\((?!#)/i, file);
+  }
+});
+
+test('each case page repeats the title, client line and picture that portfolio.html gives the project', () => {
+  const html = readText('portfolio.html');
+  const text = (markup) => markup.split(/<[^>]+>/).join('').trim();
+  const projects = new Map();
+  for (const [button, id] of html.matchAll(/<button class="ed-project[^>]*data-reveal="(project-[a-z]+)"[\s\S]*?<\/button>/g)) {
+    const page = html.match(new RegExp(`<dialog class="ed-reveal" id="${id}"[\\s\\S]*?href="portfolio/([a-z-]+\\.html)"`))[1];
+    projects.set(page, {
+      title: text(button.match(/<b>([\s\S]*?)<\/b>/)[1]),
+      meta: text(button.match(/class="ed-project__meta">([\s\S]*?)<\/span>/)[1]),
+      image: `../${button.match(/<img src="([^"]+)"/)[1]}`,
+    });
+  }
+  assert.equal(projects.size, 8);
+  for (const [page, project] of projects) {
+    const caseHtml = readText(`portfolio/${page}`);
+    assert.equal(text(caseHtml.match(/<h1 id="page-title">([\s\S]*?)<\/h1>/)[1]), project.title, `${page}: title`);
+    assert.equal(caseHtml.match(/<div class="ed-case-cover"><img src="([^"]+)"/)[1], project.image, `${page}: cover`);
+    const [, nextPage, tile] = caseHtml.match(/<a class="ed-project" href="([^"]+)">([\s\S]*?)<\/a>/);
+    const next = projects.get(nextPage);
+    assert.ok(next && nextPage !== page, `${page}: the next project is another case page`);
+    assert.equal(tile.match(/<img src="([^"]+)"/)[1], next.image, `${page}: next picture`);
+    assert.equal(text(tile.match(/<b>([\s\S]*?)<\/b>/)[1]), next.title, `${page}: next title`);
+    assert.equal(text(tile.match(/class="ed-project__meta">([\s\S]*?)<\/span>/)[1]), next.meta, `${page}: next client line`);
   }
 });
 
@@ -897,7 +923,7 @@ test('every poster names a portfolio reveal with a case page, and its image exis
   const portfolio = readText('portfolio.html');
   const credits = readText('assets/room/CREDITS.txt');
   const posters = [...js.match(/const POSTERS = \[([\s\S]*?)\n\];/)[1].matchAll(/\{ id: '([a-z]+)', image: '([^']+)'/g)];
-  assert.equal(posters.length, 7);
+  assert.equal(posters.length, 8);
   for (const [, id, image] of posters) {
     const dialog = portfolio.match(new RegExp(`<dialog class="ed-reveal" id="project-${id}"[\\s\\S]*?</dialog>`));
     assert.ok(dialog, `portfolio.html has no #project-${id}`);

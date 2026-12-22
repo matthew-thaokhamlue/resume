@@ -9,7 +9,7 @@ https://matthew-thaokhamlue.github.io/resume/
 ## Architecture
 
 - **No build step to deploy.** Every page is standalone HTML served directly from the repo root. To develop, serve the root over http (`python3 -m http.server 8765`): the logo masks do not load over `file://`. (Tailwind has a dev-time regen step only when classes change — see `tailwind.config.js`.)
-- **Styling**: precompiled Tailwind CSS (`assets/css/tailwind.css`, theme in `tailwind.config.js`), plus `assets/css/editorial.css` for the design system: light and dark tokens, Instrument Sans and IBM Plex Mono.
+- **Styling**: precompiled Tailwind CSS (`assets/css/tailwind.css`, theme in `tailwind.config.js`), plus `assets/css/editorial.css` for the design system: light and dark tokens, Instrument Sans and IBM Plex Mono. `assets/css/portfolio.css` styles the portfolio and its case studies.
 - **Reveals**: panels and tiles open full-screen `<dialog>` reveals through `assets/js/site.js`; a URL fragment opens its reveal, and without scripts every reveal's content shows in the page.
 - **Star cursor**: `assets/js/star-cursor.js` replaces the mouse cursor with a clay star on devices with a fine pointer and no reduced-motion request.
 - **Fit mode**: on Experience and Certifications, the whole page fits the window (761 x 500 px and up) with no scrolling; phones keep scrolling.

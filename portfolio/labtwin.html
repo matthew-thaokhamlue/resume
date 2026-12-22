@@ -36,7 +36,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,close,dark_mode,light_mode,menu,school&display=block"
     rel="stylesheet" />
   <!-- Editorial design layer -->
-  <link rel="stylesheet" href="../assets/css/editorial.css?v=20260930-sfx" />
+  <link rel="stylesheet" href="../assets/css/editorial.css?v=20260930-case" />
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=20261222-case" />
   <style>
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -51,7 +52,7 @@
 <script src="../assets/js/theme.js?v=20260615"></script>
 </head>
 
-<body class="ed-page">
+<body class="ed-page ed-portfolio">
   <!-- Top bar -->
   <header class="ed-topbar">
     <div class="ed-topbar__inner">
@@ -93,21 +94,85 @@
 
   <main>
     <div class="ed-shell">
-<section class="ed-page-head ed-case-head" id="top" aria-labelledby="page-title"><a class="ed-case-head__back" href="../portfolio.html"><span aria-hidden="true">←</span> Back to portfolio</a><p class="ed-eyebrow ed-case-head__meta">LabTwin GmbH · Voice AI for Labs · 2023 — 2024</p><h1 id="page-title">LabTwin</h1><p>Voice AI for scientists who cannot stop to type.</p></section>
-<div class="ed-case-cover"><img src="../images/mosaic/labtwin-voice.jpg" alt="" decoding="async"></div>
-<section class="ed-mosaic ed-case-facts" aria-label="LabTwin impact metrics">
-  <div class="ed-tile ed-ct ed-ct--ink" style="grid-column:span 3"><span class="ed-ct__big" style="--big:4.4rem;--chars:2">3x</span> <span class="ed-ct__name">release frequency increase, from quarterly to monthly shipping</span></div>
-  <div class="ed-tile ed-ct ed-ct--paper" style="grid-column:span 3;background:#dbe7f2;color:#111111"><span class="ed-ct__big" style="--big:4.4rem;--chars:2">12</span> <span class="ed-ct__name">releases per year after introducing the monthly release train</span></div>
-  <div class="ed-tile ed-ct ed-ct--clay" style="grid-column:span 3"><span class="ed-ct__big" style="--big:4.4rem;--chars:3">95%</span> <span class="ed-ct__name">scientific term accuracy maintained through speech recognition retraining</span></div>
-  <div class="ed-tile ed-ct ed-ct--paper" style="grid-column:span 3;background:#dce8d5;color:#111111"><span class="ed-ct__big" style="--big:4.4rem;--chars:3">1st</span> <span class="ed-ct__name">LLM implementation for the company, moving beyond regex intent matching</span></div>
+<section class="ed-case-head" id="top" aria-labelledby="page-title">
+  <a class="ed-case-back" href="../portfolio.html"><span aria-hidden="true">←</span> Back to portfolio</a>
+  <h1 id="page-title">Voice AI in working labs</h1>
+  <p>LabTwin GmbH · Technical Product Manager · 2023–2024</p>
 </section>
-<section class="ed-case-section"><div class="ed-reveal__body"><p>I helped LabTwin triple deployment frequency from 4 to 12 releases per year while reaching 95% scientific-term speech accuracy for key pharma and biotech customers. As Technical Product Manager at LabTwin, I shipped GPT-3.5-powered intent recognition into the production voice pipeline, turning natural language into lab workflow actions scientists could use hands-free.</p></div><aside class="ed-reveal__side"><p class="ed-reveal__side-label">Role</p><ul><li>Technical Product Manager</li></ul><p class="ed-reveal__side-label">Product</p><ul><li>Voice AI assistant for labs</li></ul><p class="ed-reveal__side-label">Focus</p><ul><li>Integrations, LLM, release operations</li></ul><p class="ed-reveal__side-label">Outcome</p><ul><li>3x release frequency, 95% term accuracy</li></ul></aside></section>
-<section class="ed-case-section" aria-labelledby="section-1"><header class="ed-reveal__head"><p class="ed-reveal__meta">The problem</p><h2 class="ed-case-section__title" id="section-1">The lab was voice-first. The software still expected hands.</h2></header><div class="ed-reveal__body"><p>In real labs, scientists are not sitting neatly at a desk. They are wearing gloves, handling samples, moving between instruments, and trying to capture observations without breaking flow or contaminating their work.</p><p>LabTwin already gave scientists a way to take notes by voice. But the deeper product question was bigger: could voice become a reliable interface for real scientific workflows, inventory updates, data capture, and intent recognition, not just dictation?</p><p>My role was to turn that ambition into shippable product work: partner integrations, release discipline, and the company’s first LLM-powered intent recognition system.</p></div></section>
-<section class="ed-case-section" aria-labelledby="section-2"><header class="ed-reveal__head"><p class="ed-reveal__meta">Integration case study</p><h2 class="ed-case-section__title" id="section-2">Voice-controlled inventory.</h2></header><div class="ed-reveal__body"><p>I spent my first weeks shadowing scientists in actual labs. Researchers in protective gear, hands occupied with samples, were stopping mid-experiment to type inventory updates into computers. Every interruption was a contamination risk. Every context switch was a chance for error.</p><p>I led the cross-functional effort to extend LabTwin’s voice assistant into inventory management through an integration with Revvity Signals. If a scientist could say, “I used 50ml of sodium chloride,” the system should update inventory automatically.</p><p>I coordinated between our engineering team and Revvity’s API team to connect voice commands to their inventory database. Scientists could scan items, check stock levels, and log consumption without touching a keyboard.</p><ul class="ed-reveal__list"><li>Scientists could scan and locate items using voice, with real-time location tracking.</li><li>Inventory records stayed accurate because updates happened in the moment, not hours later from memory.</li><li>Experimental data and inventory management merged into one workflow.</li></ul></div><aside class="ed-reveal__side"><figure class="ed-case-figure"><img src="../images/labtwin-voice-inventory.webp" width="1774" height="887" alt="Abstract illustration of a spoken signal resolving through an aperture into structured laboratory inventory updates" loading="lazy" decoding="async"></figure></aside></section>
-<section class="ed-case-section" aria-labelledby="section-3"><header class="ed-reveal__head"><p class="ed-reveal__meta">AI case study</p><h2 class="ed-case-section__title" id="section-3">Natural language, not robot language.</h2></header><div class="ed-reveal__body"><p>Backoffice data showed a clear pattern. Scientists were saying things like “I added around fifty milliliters of the buffer solution,” and the system returned nothing. Regex intent recognition only understood exact command patterns. “Add 50ml” worked. “I just added about fifty” did not.</p><p>I championed replacing regex with GPT-3.5 for intent recognition, built the business case, secured stakeholder buy-in, and started with a beta. We tracked false negatives, edge cases, and observation data before moving to production.</p><p>The biggest lesson was operational. LLMs need guardrails. They need systematic evaluation, not manual spot checks. This project established practices we could reuse for future AI features.</p><ul class="ed-reveal__list"><li>False negatives dropped significantly after switching from regex to GPT-3.5.</li><li>Scientists could speak naturally instead of memorizing exact command syntax.</li><li>Established LLM evaluation practices for future AI work.</li></ul></div><aside class="ed-reveal__side"><figure class="ed-case-figure"><img src="../images/labtwin-natural-language.webp" width="1672" height="941" alt="Abstract illustration of natural language transforming through a luminous chamber into an ordered laboratory workflow" loading="lazy" decoding="async"></figure></aside></section>
-<section class="ed-case-section" aria-labelledby="section-4"><header class="ed-reveal__head"><p class="ed-reveal__meta">Operating model</p><h2 class="ed-case-section__title" id="section-4">The release itself had become the risk.</h2></header><div class="ed-reveal__body"><p>Every quarter, the pattern repeated. Three months of building, then two weeks of chaos. Engineering crunched to finish features. QA scrambled to test everything at once. If something broke in production, customers waited months for fixes.</p><p>I partnered with the Engineering Lead to move from quarterly to monthly releases. The technical shift was straightforward. The hard part was alignment. QA needed automated regression tests and narrower scope. Customer Success needed lighter release notes and predictable timing. Sales and Marketing still needed quarterly launch themes.</p><p>The result was a release train the company could trust. Smaller releases, lower deployment risk, faster customer fixes, and a rhythm everyone could plan around.</p></div></section>
-<section class="ed-case-section"><figure class="ed-reveal__body ed-case-quote"><blockquote><p>“A remarkable ability to take nebulous business requirements and translate them into a clear, actionable backlog.”</p></blockquote><figcaption>Mark Dominick Flores, Senior iOS Engineer at LabTwin</figcaption></figure></section>
-<nav class="ed-case-next" aria-labelledby="next-title"><p class="ed-eyebrow">Next case study</p><h2 id="next-title">AI-powered lab intelligence.</h2><p class="ed-case-links"><a class="ed-reveal__link" href="labforward.html">Read Labforward case study <span aria-hidden="true">→</span></a><a class="ed-reveal__link" href="../portfolio.html">Back to all portfolio <span aria-hidden="true">→</span></a></p></nav>
+<div class="ed-case-cover"><img src="../images/portfolio/labtwin.svg" alt="" fetchpriority="high" decoding="async"></div>
+<section class="ed-case-results" aria-label="LabTwin impact metrics">
+  <p><b>3x</b> release frequency increase, from quarterly to monthly shipping</p>
+  <p><b>12</b> releases per year after introducing the monthly release train</p>
+  <p><b>95%</b> scientific term accuracy maintained through speech recognition retraining</p>
+  <p><b>1st</b> LLM implementation for the company, moving beyond regex intent matching</p>
+</section>
+<section class="ed-case-intro">
+  <p class="ed-case-intro__tagline">Voice AI for scientists who cannot stop to type.</p>
+  <p>I helped LabTwin triple deployment frequency from 4 to 12 releases per year while reaching 95% scientific-term speech accuracy for key pharma and biotech customers. As Technical Product Manager at LabTwin, I shipped GPT-3.5-powered intent recognition into the production voice pipeline, turning natural language into lab workflow actions scientists could use hands-free.</p>
+  <dl class="ed-case-facts">
+    <div><dt>Product</dt><dd>Voice AI assistant for labs</dd></div>
+    <div><dt>Focus</dt><dd>Integrations, LLM, release operations</dd></div>
+    <div><dt>Outcome</dt><dd>3x release frequency, 95% term accuracy</dd></div>
+  </dl>
+</section>
+<section class="ed-case-section" aria-labelledby="section-1">
+  <header><p class="ed-case-section__label">The problem</p><h2 id="section-1">The lab was voice-first. The software still expected hands.</h2></header>
+  <div class="ed-case-text">
+    <p>In real labs, scientists are not sitting neatly at a desk. They are wearing gloves, handling samples, moving between instruments, and trying to capture observations without breaking flow or contaminating their work.</p>
+    <p>LabTwin already gave scientists a way to take notes by voice. But the deeper product question was bigger: could voice become a reliable interface for real scientific workflows, inventory updates, data capture, and intent recognition, not just dictation?</p>
+    <p>My role was to turn that ambition into shippable product work: partner integrations, release discipline, and the company’s first LLM-powered intent recognition system.</p>
+  </div>
+</section>
+<section class="ed-case-section" aria-labelledby="section-2">
+  <header><p class="ed-case-section__label">Integration case study</p><h2 id="section-2">Voice-controlled inventory.</h2></header>
+  <div class="ed-case-text">
+    <p>I spent my first weeks shadowing scientists in actual labs. Researchers in protective gear, hands occupied with samples, were stopping mid-experiment to type inventory updates into computers. Every interruption was a contamination risk. Every context switch was a chance for error.</p>
+    <p>I led the cross-functional effort to extend LabTwin’s voice assistant into inventory management through an integration with Revvity Signals. If a scientist could say, “I used 50ml of sodium chloride,” the system should update inventory automatically.</p>
+    <p>I coordinated between our engineering team and Revvity’s API team to connect voice commands to their inventory database. Scientists could scan items, check stock levels, and log consumption without touching a keyboard.</p>
+    <ul>
+    <li>Scientists could scan and locate items using voice, with real-time location tracking.</li>
+    <li>Inventory records stayed accurate because updates happened in the moment, not hours later from memory.</li>
+    <li>Experimental data and inventory management merged into one workflow.</li>
+    </ul>
+  </div>
+  <figure class="ed-case-figure"><img src="../images/labtwin-voice-inventory.webp" width="1774" height="887" alt="Abstract illustration of a spoken signal resolving through an aperture into structured laboratory inventory updates" loading="lazy" decoding="async"></figure>
+</section>
+<section class="ed-case-section" aria-labelledby="section-3">
+  <header><p class="ed-case-section__label">AI case study</p><h2 id="section-3">Natural language, not robot language.</h2></header>
+  <div class="ed-case-text">
+    <p>Backoffice data showed a clear pattern. Scientists were saying things like “I added around fifty milliliters of the buffer solution,” and the system returned nothing. Regex intent recognition only understood exact command patterns. “Add 50ml” worked. “I just added about fifty” did not.</p>
+    <p>I championed replacing regex with GPT-3.5 for intent recognition, built the business case, secured stakeholder buy-in, and started with a beta. We tracked false negatives, edge cases, and observation data before moving to production.</p>
+    <p>The biggest lesson was operational. LLMs need guardrails. They need systematic evaluation, not manual spot checks. This project established practices we could reuse for future AI features.</p>
+    <ul>
+    <li>False negatives dropped significantly after switching from regex to GPT-3.5.</li>
+    <li>Scientists could speak naturally instead of memorizing exact command syntax.</li>
+    <li>Established LLM evaluation practices for future AI work.</li>
+    </ul>
+  </div>
+  <figure class="ed-case-figure"><img src="../images/labtwin-natural-language.webp" width="1672" height="941" alt="Abstract illustration of natural language transforming through a luminous chamber into an ordered laboratory workflow" loading="lazy" decoding="async"></figure>
+</section>
+<section class="ed-case-section" aria-labelledby="section-4">
+  <header><p class="ed-case-section__label">Operating model</p><h2 id="section-4">The release itself had become the risk.</h2></header>
+  <div class="ed-case-text">
+    <p>Every quarter, the pattern repeated. Three months of building, then two weeks of chaos. Engineering crunched to finish features. QA scrambled to test everything at once. If something broke in production, customers waited months for fixes.</p>
+    <p>I partnered with the Engineering Lead to move from quarterly to monthly releases. The technical shift was straightforward. The hard part was alignment. QA needed automated regression tests and narrower scope. Customer Success needed lighter release notes and predictable timing. Sales and Marketing still needed quarterly launch themes.</p>
+    <p>The result was a release train the company could trust. Smaller releases, lower deployment risk, faster customer fixes, and a rhythm everyone could plan around.</p>
+  </div>
+</section>
+<figure class="ed-case-section ed-case-quote">
+  <blockquote><p>“A remarkable ability to take nebulous business requirements and translate them into a clear, actionable backlog.”</p>
+  </blockquote>
+  <figcaption>Mark Dominick Flores, Senior iOS Engineer at LabTwin</figcaption>
+</figure>
+<nav class="ed-case-next" aria-labelledby="next-title">
+  <h2 id="next-title">Next project</h2>
+  <a class="ed-project" href="labforward.html">
+    <img src="../images/portfolio/labforward.svg" alt="" loading="lazy" decoding="async">
+    <span><b>Helped renew a $500K contract</b> <span class="ed-project__meta">Labforward · 2024–2025</span></span>
+    <span class="ed-case-next__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="ed-case-back" href="../portfolio.html"><span aria-hidden="true">←</span> Back to portfolio</a>
+</nav>
     </div>
   </main>
 
