@@ -38,7 +38,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,close,dark_mode,light_mode,menu,school&display=block"
     rel="stylesheet" />
   <!-- Editorial design layer -->
-  <link rel="stylesheet" href="../assets/css/editorial.css?v=20260930-sfx" />
+  <link rel="stylesheet" href="../assets/css/editorial.css?v=20260930-case" />
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=20261222-case" />
   <style>
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -53,7 +54,7 @@
 <script src="../assets/js/theme.js?v=20260615"></script>
 </head>
 
-<body class="ed-page">
+<body class="ed-page ed-portfolio">
   <!-- Top bar -->
   <header class="ed-topbar">
     <div class="ed-topbar__inner">
@@ -95,21 +96,87 @@
 
   <main>
     <div class="ed-shell">
-<section class="ed-page-head ed-case-head" id="top" aria-labelledby="page-title"><a class="ed-case-head__back" href="../portfolio.html"><span aria-hidden="true">←</span> Back to portfolio</a><p class="ed-eyebrow ed-case-head__meta">Thryve GmbH · Health Data Platform · 2019 — 2022</p><h1 id="page-title">Thryve</h1><p>One API for the messy world of wearable health data.</p></section>
-<div class="ed-case-cover"><img src="../images/mosaic/thryve-api.jpg" alt="" decoding="async"></div>
-<section class="ed-mosaic ed-case-facts" aria-label="Thryve impact metrics">
-  <div class="ed-tile ed-ct ed-ct--ink" style="grid-column:span 3"><span class="ed-ct__big" style="--big:4.4rem;--chars:3">1M+</span> <span class="ed-ct__name">end users powered by Thryve health data infrastructure</span></div>
-  <div class="ed-tile ed-ct ed-ct--paper" style="grid-column:span 3;background:#dbe7f2;color:#111111"><span class="ed-ct__big" style="--big:4.4rem;--chars:4">100+</span> <span class="ed-ct__name">B2B partners across insurance, research, and digital health</span></div>
-  <div class="ed-tile ed-ct ed-ct--clay" style="grid-column:span 3"><span class="ed-ct__big" style="--big:4.4rem;--chars:3">10+</span> <span class="ed-ct__name">major wearable and health app integrations led or shipped</span></div>
-  <div class="ed-tile ed-ct ed-ct--paper" style="grid-column:span 3;background:#dce8d5;color:#111111"><span class="ed-ct__big" style="--big:4.4rem;--chars:3">€1M</span> <span class="ed-ct__name">ARR milestone reached as the company scaled from 7 to 35 people</span></div>
+<section class="ed-case-head" id="top" aria-labelledby="page-title">
+  <a class="ed-case-back" href="../portfolio.html"><span aria-hidden="true">←</span> Back to portfolio</a>
+  <h1 id="page-title">Health APIs for 1M+ users</h1>
+  <p>Thryve GmbH · Product Owner · 2019–2022</p>
 </section>
-<section class="ed-case-section"><div class="ed-reveal__body"><p>I helped Thryve grow from €0 to €1M ARR while its APIs and SDKs powered 1M+ end users across 100+ B2B partner deployments. As Product Owner at Thryve, I turned 10+ wearable integrations into regulated health data infrastructure for digital health, research, insurance, and public health teams.</p></div><aside class="ed-reveal__side"><p class="ed-reveal__side-label">Role</p><ul><li>Product Owner</li></ul><p class="ed-reveal__side-label">Company stage</p><ul><li>Employee #7 to scale-up</li></ul><p class="ed-reveal__side-label">Platform</p><ul><li>API, SDK, wearable integrations</li></ul><p class="ed-reveal__side-label">Outcome</p><ul><li>1M+ users, 100+ B2B partners</li></ul></aside></section>
-<section class="ed-case-section" aria-labelledby="section-1"><header class="ed-reveal__head"><p class="ed-reveal__meta">The problem</p><h2 class="ed-case-section__title" id="section-1">Health data was everywhere, but useful access was nowhere.</h2></header><div class="ed-reveal__body"><p>Every health tech company I talked to had the same problem. They wanted to build products around wearable data, but every device had its own rules. Fitbit had one API. Garmin had another. Apple Health behaved differently depending on the iOS version. Oura, Withings, Samsung Health, Omron, each integration became its own mini-product.</p><p>I watched one customer spend four months connecting to a single device before they could even start building their actual product. Most health products needed five or six sources, not one. That meant teams were spending their best engineering time on plumbing instead of patient outcomes, research questions, or behavior change.</p><p>The product challenge was not just connecting devices. It was turning fragmented, noisy, sensitive health data into something developers could trust, and users could consent to safely.</p></div></section>
-<section class="ed-case-section" aria-labelledby="section-2"><header class="ed-reveal__head"><p class="ed-reveal__meta">Platform case study</p><h2 class="ed-case-section__title" id="section-2">The unified health data API.</h2></header><div class="ed-reveal__body"><p>We built one API that talked to hundreds of wearables and health apps. A developer could integrate once, then access normalized health data across Fitbit, Garmin, Apple Health, Withings, Oura, Samsung Health, Omron, and more.</p><p>I owned roadmap prioritization and worked with engineering to standardize the chaos behind the scenes. Heart rate from a Fitbit does not arrive like heart rate from an Apple Watch. Sleep, activity, workouts, and device metadata all required product decisions about consistency, edge cases, missing data, consent, and developer experience.</p><p>The best feedback I heard was simple: “You saved us six months.” That is what good infrastructure does. It disappears so someone else can build.</p><ul class="ed-reveal__list"><li>Scaled API and SDK usage to 1M+ users across 100+ health industry customers.</li><li>Led 10+ wearable integrations, including Oura, Whoop, Omron, Samsung Health, and Apple Health.</li><li>Helped grow the company from €0 to €1M ARR and from 7 to 35 people.</li></ul></div><aside class="ed-reveal__side"><figure class="ed-case-figure"><img src="../images/thryve-health-api.webp" width="1774" height="887" alt="Abstract illustration of fragmented health data streams resolving through one luminous aperture into a unified trusted API layer" loading="lazy" decoding="async"></figure></aside></section>
-<section class="ed-case-section" aria-labelledby="section-3"><header class="ed-reveal__head"><p class="ed-reveal__meta">Public health case study</p><h2 class="ed-case-section__title" id="section-3">When product work became a pandemic response.</h2></header><div class="ed-reveal__body"><p>In March 2020, COVID-19 had just hit Germany. We were still a small startup, but we had a question nobody had answered yet: could smartwatch data help detect population-level fever signals before the official numbers caught up?</p><p>We pitched the idea to the Robert Koch-Institute, Germany’s public health institute, then moved fast. Four weeks from concept to launch. Mobile app, data pipelines, privacy infrastructure, GDPR-compliant consent, and a public-facing story clear enough for hundreds of thousands of people to understand why donating their health data mattered.</p><p>On launch day, 300,000 people signed up in the first 24 hours. Over one million eventually registered, with 500,000 active data donors. The algorithms detected Germany’s second wave two weeks before official case numbers did.</p><ul class="ed-reveal__list"><li>Launched Germany’s first Corona-App for RKI in four weeks.</li><li>Reached 1M+ registrations and 500K+ active data donors.</li><li>Supported early detection of Germany’s second wave two weeks before official case numbers.</li></ul><p class="ed-case-links"><a class="ed-reveal__link" href="https://www.thryve.health/news/how-thryve-built-a-data-donation-tool-to-fight-covid-19-for-the-german-government" target="_blank" rel="noopener noreferrer" data-ga-event="external_link_clicked" data-ga-params='{"destination_domain":"thryve.health","link_type":"portfolio_project","project_name":"corona_datenspende"}'>Read Thryve article <span aria-hidden="true">→</span></a><a class="ed-reveal__link" href="https://corona-datenspende.github.io/en/" target="_blank" rel="noopener noreferrer" data-ga-event="external_link_clicked" data-ga-params='{"destination_domain":"corona-datenspende.github.io","link_type":"portfolio_project","project_name":"corona_datenspende"}'>Project archive <span aria-hidden="true">→</span></a></p></div><aside class="ed-reveal__side"><figure class="ed-case-figure"><img src="../images/corona-datenspende.png" alt="Corona Datenspende project"></figure></aside></section>
-<section class="ed-case-section" aria-labelledby="section-4"><header class="ed-reveal__head"><p class="ed-reveal__meta">How I worked</p><h2 class="ed-case-section__title" id="section-4">The job was part product, part operations, part translation layer.</h2></header><div class="ed-reveal__body"><p>Thryve taught me how to be useful when the company is small and the product surface is wide. I moved between customer calls, sprint planning, QA, partner integration scoping, release coordination, and internal process design.</p><p>I worked closely with C-level, frontend, backend, QA, and customer teams to plan, execute, and review releases. The work was technical, but the core PM job was human: make the problem legible, make the tradeoff explicit, and keep the team moving without losing sight of the end user.</p><p>That period shaped how I still work now. Listen deeply, find the system underneath the complaint, and build infrastructure that lets other teams move faster.</p></div></section>
-<section class="ed-case-section"><figure class="ed-reveal__body ed-case-quote"><blockquote><p>“Matthew scaled a complex IT service in a highly regulated field of healthcare from 1k end users to over 1 million.”</p></blockquote><figcaption>Paul Burggraf, Founder at Thryve</figcaption></figure></section>
-<nav class="ed-case-next" aria-labelledby="next-title"><p class="ed-eyebrow">Next case study</p><h2 id="next-title">Voice AI for scientists.</h2><p class="ed-case-links"><a class="ed-reveal__link" href="labtwin.html">Read LabTwin case study <span aria-hidden="true">→</span></a><a class="ed-reveal__link" href="../portfolio.html">Back to all portfolio <span aria-hidden="true">→</span></a></p></nav>
+<div class="ed-case-cover"><img src="../images/portfolio/thryve.svg" alt="" fetchpriority="high" decoding="async"></div>
+<section class="ed-case-results" aria-label="Thryve impact metrics">
+  <p><b>1M+</b> end users powered by Thryve health data infrastructure</p>
+  <p><b>100+</b> B2B partners across insurance, research, and digital health</p>
+  <p><b>10+</b> major wearable and health app integrations led or shipped</p>
+  <p><b>€1M</b> ARR milestone reached as the company scaled from 7 to 35 people</p>
+</section>
+<section class="ed-case-intro">
+  <p class="ed-case-intro__tagline">One API for the messy world of wearable health data.</p>
+  <p>I helped Thryve grow from €0 to €1M ARR while its APIs and SDKs powered 1M+ end users across 100+ B2B partner deployments. As Product Owner at Thryve, I turned 10+ wearable integrations into regulated health data infrastructure for digital health, research, insurance, and public health teams.</p>
+  <dl class="ed-case-facts">
+    <div><dt>Company stage</dt><dd>Employee #7 to scale-up</dd></div>
+    <div><dt>Platform</dt><dd>API, SDK, wearable integrations</dd></div>
+    <div><dt>Outcome</dt><dd>1M+ users, 100+ B2B partners</dd></div>
+  </dl>
+</section>
+<section class="ed-case-section" aria-labelledby="section-1">
+  <header><p class="ed-case-section__label">The problem</p><h2 id="section-1">Health data was everywhere, but useful access was nowhere.</h2></header>
+  <div class="ed-case-text">
+    <p>Every health tech company I talked to had the same problem. They wanted to build products around wearable data, but every device had its own rules. Fitbit had one API. Garmin had another. Apple Health behaved differently depending on the iOS version. Oura, Withings, Samsung Health, Omron, each integration became its own mini-product.</p>
+    <p>I watched one customer spend four months connecting to a single device before they could even start building their actual product. Most health products needed five or six sources, not one. That meant teams were spending their best engineering time on plumbing instead of patient outcomes, research questions, or behavior change.</p>
+    <p>The product challenge was not just connecting devices. It was turning fragmented, noisy, sensitive health data into something developers could trust, and users could consent to safely.</p>
+  </div>
+</section>
+<section class="ed-case-section" aria-labelledby="section-2">
+  <header><p class="ed-case-section__label">Platform case study</p><h2 id="section-2">The unified health data API.</h2></header>
+  <div class="ed-case-text">
+    <p>We built one API that talked to hundreds of wearables and health apps. A developer could integrate once, then access normalized health data across Fitbit, Garmin, Apple Health, Withings, Oura, Samsung Health, Omron, and more.</p>
+    <p>I owned roadmap prioritization and worked with engineering to standardize the chaos behind the scenes. Heart rate from a Fitbit does not arrive like heart rate from an Apple Watch. Sleep, activity, workouts, and device metadata all required product decisions about consistency, edge cases, missing data, consent, and developer experience.</p>
+    <p>The best feedback I heard was simple: “You saved us six months.” That is what good infrastructure does. It disappears so someone else can build.</p>
+    <ul>
+    <li>Scaled API and SDK usage to 1M+ users across 100+ health industry customers.</li>
+    <li>Led 10+ wearable integrations, including Oura, Whoop, Omron, Samsung Health, and Apple Health.</li>
+    <li>Helped grow the company from €0 to €1M ARR and from 7 to 35 people.</li>
+    </ul>
+  </div>
+  <figure class="ed-case-figure"><img src="../images/thryve-health-api.webp" width="1774" height="887" alt="Abstract illustration of fragmented health data streams resolving through one luminous aperture into a unified trusted API layer" loading="lazy" decoding="async"></figure>
+</section>
+<section class="ed-case-section" aria-labelledby="section-3">
+  <header><p class="ed-case-section__label">Public health case study</p><h2 id="section-3">When product work became a pandemic response.</h2></header>
+  <div class="ed-case-text">
+    <p>In March 2020, COVID-19 had just hit Germany. We were still a small startup, but we had a question nobody had answered yet: could smartwatch data help detect population-level fever signals before the official numbers caught up?</p>
+    <p>We pitched the idea to the Robert Koch-Institute, Germany’s public health institute, then moved fast. Four weeks from concept to launch. Mobile app, data pipelines, privacy infrastructure, GDPR-compliant consent, and a public-facing story clear enough for hundreds of thousands of people to understand why donating their health data mattered.</p>
+    <p>On launch day, 300,000 people signed up in the first 24 hours. Over one million eventually registered, with 500,000 active data donors. The algorithms detected Germany’s second wave two weeks before official case numbers did.</p>
+    <ul>
+    <li>Launched Germany’s first Corona-App for RKI in four weeks.</li>
+    <li>Reached 1M+ registrations and 500K+ active data donors.</li>
+    <li>Supported early detection of Germany’s second wave two weeks before official case numbers.</li>
+    </ul>
+    <p><a href="https://www.thryve.health/news/how-thryve-built-a-data-donation-tool-to-fight-covid-19-for-the-german-government" target="_blank" rel="noopener noreferrer" data-ga-event="external_link_clicked" data-ga-params='{"destination_domain":"thryve.health","link_type":"portfolio_project","project_name":"corona_datenspende"}'>Read Thryve article <span aria-hidden="true">→</span></a>
+    <a href="https://corona-datenspende.github.io/en/" target="_blank" rel="noopener noreferrer" data-ga-event="external_link_clicked" data-ga-params='{"destination_domain":"corona-datenspende.github.io","link_type":"portfolio_project","project_name":"corona_datenspende"}'>Project archive <span aria-hidden="true">→</span></a></p>
+  </div>
+  <figure class="ed-case-figure"><img src="../images/corona-datenspende.png" alt="Corona Datenspende project"></figure>
+</section>
+<section class="ed-case-section" aria-labelledby="section-4">
+  <header><p class="ed-case-section__label">How I worked</p><h2 id="section-4">The job was part product, part operations, part translation layer.</h2></header>
+  <div class="ed-case-text">
+    <p>Thryve taught me how to be useful when the company is small and the product surface is wide. I moved between customer calls, sprint planning, QA, partner integration scoping, release coordination, and internal process design.</p>
+    <p>I worked closely with C-level, frontend, backend, QA, and customer teams to plan, execute, and review releases. The work was technical, but the core PM job was human: make the problem legible, make the tradeoff explicit, and keep the team moving without losing sight of the end user.</p>
+    <p>That period shaped how I still work now. Listen deeply, find the system underneath the complaint, and build infrastructure that lets other teams move faster.</p>
+  </div>
+</section>
+<figure class="ed-case-section ed-case-quote">
+  <blockquote><p>“Matthew scaled a complex IT service in a highly regulated field of healthcare from 1k end users to over 1 million.”</p>
+  </blockquote>
+  <figcaption>Paul Burggraf, Founder at Thryve</figcaption>
+</figure>
+<nav class="ed-case-next" aria-labelledby="next-title">
+  <h2 id="next-title">Next project</h2>
+  <a class="ed-project" href="labtwin.html">
+    <img src="../images/portfolio/labtwin.svg" alt="" loading="lazy" decoding="async">
+    <span><b>Voice AI in working labs</b> <span class="ed-project__meta">LabTwin · 2023–2024</span></span>
+    <span class="ed-case-next__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="ed-case-back" href="../portfolio.html"><span aria-hidden="true">←</span> Back to portfolio</a>
+</nav>
     </div>
   </main>
 

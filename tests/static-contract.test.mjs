@@ -649,6 +649,32 @@ test('each portfolio project has its own standalone vector illustration', () => 
   }
 });
 
+test('each case page repeats the title, client line and picture that portfolio.html gives the project', () => {
+  const html = readText('portfolio.html');
+  const text = (markup) => markup.replace(/<[^>]+>/g, '').trim();
+  const projects = new Map();
+  for (const [button, id] of html.matchAll(/<button class="ed-project[^>]*data-reveal="(project-[a-z]+)"[\s\S]*?<\/button>/g)) {
+    const page = html.match(new RegExp(`<dialog class="ed-reveal" id="${id}"[\\s\\S]*?href="portfolio/([a-z-]+\\.html)"`))[1];
+    projects.set(page, {
+      title: text(button.match(/<b>([\s\S]*?)<\/b>/)[1]),
+      meta: text(button.match(/class="ed-project__meta">([\s\S]*?)<\/span>/)[1]),
+      image: `../${button.match(/<img src="([^"]+)"/)[1]}`,
+    });
+  }
+  assert.equal(projects.size, 8);
+  for (const [page, project] of projects) {
+    const caseHtml = readText(`portfolio/${page}`);
+    assert.equal(text(caseHtml.match(/<h1 id="page-title">([\s\S]*?)<\/h1>/)[1]), project.title, `${page}: title`);
+    assert.equal(caseHtml.match(/<div class="ed-case-cover"><img src="([^"]+)"/)[1], project.image, `${page}: cover`);
+    const [, nextPage, tile] = caseHtml.match(/<a class="ed-project" href="([^"]+)">([\s\S]*?)<\/a>/);
+    const next = projects.get(nextPage);
+    assert.ok(next && nextPage !== page, `${page}: the next project is another case page`);
+    assert.equal(tile.match(/<img src="([^"]+)"/)[1], next.image, `${page}: next picture`);
+    assert.equal(text(tile.match(/<b>([\s\S]*?)<\/b>/)[1]), next.title, `${page}: next title`);
+    assert.equal(text(tile.match(/class="ed-project__meta">([\s\S]*?)<\/span>/)[1]), next.meta, `${page}: next client line`);
+  }
+});
+
 test('the retired case pages redirect to the portfolio and stay out of the sitemap', () => {
   const sitemap = readText('sitemap.xml');
   const retired = ['mcp-server', 'automation-tools', 'interview-prep', 'remarcable-living'];
