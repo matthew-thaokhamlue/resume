@@ -651,7 +651,7 @@ test('each portfolio project has its own standalone vector illustration', () => 
 
 test('each case page repeats the title, client line and picture that portfolio.html gives the project', () => {
   const html = readText('portfolio.html');
-  const text = (markup) => markup.replace(/<[^>]+>/g, '').trim();
+  const text = (markup) => markup.split(/<[^>]+>/).join('').trim();
   const projects = new Map();
   for (const [button, id] of html.matchAll(/<button class="ed-project[^>]*data-reveal="(project-[a-z]+)"[\s\S]*?<\/button>/g)) {
     const page = html.match(new RegExp(`<dialog class="ed-reveal" id="${id}"[\\s\\S]*?href="portfolio/([a-z-]+\\.html)"`))[1];
